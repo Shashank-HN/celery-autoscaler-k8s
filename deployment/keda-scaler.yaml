@@ -1,0 +1,17 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: celery-queue-scaler
+spec:
+  scaleTargetRef:
+    name: celery-worker-deployment # The deployment to scale
+  minReplicaCount: 1 # Min replicas
+  maxReplicaCount: 10 # Max replicas
+  pollingInterval: 15 # queue (in sec)
+  cooldownPeriod: 30  # scaling down wait time(in sec)
+  triggers:
+  - type: redis
+    metadata:
+      address: redis-service:6379 
+      listName: celery
+      listLength: "5" # numb of tasks per worker
