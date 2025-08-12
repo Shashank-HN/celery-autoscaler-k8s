@@ -42,7 +42,7 @@ The system works as follows:
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/your-username/celery-autoscaler-k8s.git](https://github.com/your-username/celery-autoscaler-k8s.git)
+    git clone https://github.com/Shashank-HN/celery-autoscaler-k8s.git
     cd celery-autoscaler-k8s
     ```
 
